@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>استشاري الحالة — نسخة تجريبية</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">IC</div>
+    <div class="brand-text">
+      <h1>استشاري الحالة</h1>
+      <p>Inside the Clinic — نسخة تجريبية لتجربة السلوك</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <span id="keyBadge" class="badge bad">المفتاح مش متظبط</span>
+    <button id="settingsBtn" class="ghost" type="button">المفتاح</button>
+  </div>
+</header>
+
+<section id="settingsPanel" class="settings hidden">
+  <div class="settings-inner">
+    <label for="keyInput">مفتاح Alibaba Model Studio</label>
+    <div class="row">
+      <input id="keyInput" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false">
+      <button id="saveKey" type="button">احفظ</button>
+      <button id="clearKey" class="ghost" type="button">امسح</button>
+    </div>
+    <p class="hint">
+      المفتاح بيتخزن في localStorage على المتصفح ده بس، ومش بيروح لأي سيرفر غير Alibaba.
+      قراية الصور: <code>qwen3-vl-plus</code> · التفكير: <code>qwen3.8-max</code> (thinking off).
+    </p>
+  </div>
+</section>
+
+<main class="layout">
+
+  <section class="panel case-panel">
+    <div class="panel-head">
+      <h2>الحالة</h2>
+      <button id="resetBtn" class="ghost small" type="button">حالة جديدة</button>
+    </div>
+
+    <div class="field">
+      <label for="dx">التشخيص</label>
+      <select id="dx"></select>
+    </div>
+
+    <div class="grid-3">
+      <div class="field">
+        <label for="age">العمر</label>
+        <input id="age" type="number" min="1" max="110" inputmode="numeric" placeholder="52">
+      </div>
+      <div class="field">
+        <label for="gender">الجنس</label>
+        <select id="gender">
+          <option value="">—</option>
+          <option value="أنثى">أنثى</option>
+          <option value="ذكر">ذكر</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pain">الألم /10</label>
+        <input id="pain" type="number" min="0" max="10" inputmode="numeric" placeholder="7">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="stage">المرحلة</label>
+        <select id="stage">
+          <option value="">—</option>
+          <option value="Phase 1 — Pain Relief & Protection">1 — ألم وحماية</option>
+          <option value="Phase 2 — Range of Motion Restoration">2 — مدى حركة</option>
+          <option value="Phase 3 — Strength & Stability">3 — قوة وثبات</option>
+          <option value="Phase 4 — Control & Proprioception">4 — تحكم وحس وضعي</option>
+          <option value="Phase 5 — Advanced Strengthening & Functional Training">5 — متقدم ووظيفي</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="irritability">الاستفزاز (irritability)</label>
+        <select id="irritability">
+          <option value="">—</option>
+          <option value="منخفضة">منخفضة</option>
+          <option value="متوسطة">متوسطة</option>
+          <option value="عالية">عالية</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="complaint">الشكوى الرئيسية</label>
+      <input id="complaint" type="text" placeholder="وجع في الكتف اليمين من ٣ شهور، بيزيد لما يرفع إيده فوق">
+    </div>
+
+    <div class="field">
+      <label for="notes">ملاحظات الفحص</label>
+      <textarea id="notes" rows="2" placeholder="الفحص: painful arc ٦٠–١٢٠، Neer موجب، Hawkins موجب، قوة الابتعاد ٤/٥…"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="protocol">البروتوكول اللي كتبته</label>
+      <textarea id="protocol" rows="5" placeholder="اكتب خطة المريض زي ما كتبتها في الفورم: المراحل، التمارين اللي اخترتها، المانيوال، الأجهزة، الجرعات…"></textarea>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="goal">الهدف</label>
+        <input id="goal" type="text" placeholder="يرجع يرفع إيده فوق من غير وجع">
+      </div>
+      <div class="field">
+        <label for="limitation">القيد الأساسي</label>
+        <input id="limitation" type="text" placeholder="فقدان الـ elevation">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="meds">الأدوية الحالية</label>
+      <input id="meds" type="text" placeholder="مسكنات، كورتيزون… (اختياري)">
+    </div>
+
+    <div class="field">
+      <label for="files">مرفقات: أشعة أو روشتة (صور)</label>
+      <input id="files" type="file" accept="image/*" multiple>
+      <div id="attachList" class="attach-list"></div>
+    </div>
+
+    <button id="startBtn" class="primary wide" type="button">ابدأ التحليل</button>
+    <p class="hint center">المريض اسمه مش مطلوب ومش بيتبعت. الصور بتتصغّر في المتصفح قبل ما تتبعت.</p>
+  </section>
+
+  <section class="panel chat-panel">
+    <div class="panel-head">
+      <h2>الشات</h2>
+      <span id="caseLine" class="case-line">لسه مفيش تشخيص</span>
+    </div>
+
+    <div id="messages" class="messages">
+      <div class="empty-state">
+        <p>اختار التشخيص، اكتب البروتوكول، وحط صورة الأشعة أو الروشتة.</p>
+        <p>بعدين اضغط «ابدأ التحليل» — الاستشاري هيقرا الحالة، يسأل اللي ناقص، ويختار من مكتبة التطبيق بالأكواد.</p>
+      </div>
+    </div>
+
+    <div id="statusLine" class="status-line hidden"></div>
+
+    <div class="composer">
+      <textarea id="composer" rows="2" placeholder="اسأل سؤال متابعة… (Enter يبعت، Shift+Enter سطر جديد)"></textarea>
+      <button id="sendBtn" class="primary" type="button">بعت</button>
+    </div>
+    <div class="chat-foot">
+      <span>الموديل: <code>qwen3.8-max</code> · الصور: <code>qwen3-vl-plus</code></span>
+      <span id="libCounts"></span>
+    </div>
+  </section>
+
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
